@@ -74,6 +74,6 @@ cdef class HALData:
                                      <void *>f)
             return f
 
-cdef void _append_chunk_cb(size_t size, void *blob, void *user):
+cdef void _append_chunk_cb(size_t size, void *blob, void *user) noexcept:
     arg =  <object>user
     arg.append((size, <uintptr_t>blob))

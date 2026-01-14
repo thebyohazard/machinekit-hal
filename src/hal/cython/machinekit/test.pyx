@@ -8,7 +8,7 @@ from os import strerror,getpid
 TYPE_USER =    hal_const.TYPE_USER
 
 # testiter callback: add pin names into list
-cdef int _testme(hal_object_ptr o,  foreach_args_t *args):
+cdef int _testme(hal_object_ptr o,  foreach_args_t *args) noexcept:
     print("CB!")
 arg =  <object>args.user_ptr1
     if  isinstance(arg, list):

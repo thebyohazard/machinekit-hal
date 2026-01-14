@@ -184,7 +184,7 @@ cdef int comp_callback(const int phase,
                        const hal_compiled_comp_t * cc,
                        hal_pin_t *p,
                        const hal_data_u *value,
-                       void *userdata):
+                       void *userdata) noexcept:
     arg =  <object>userdata
     if callable(arg):
         if phase == REPORT_BEGIN:

@@ -8,7 +8,7 @@ from hal_const cimport hal_type_t
 
 cdef int _pin_by_signal_cb(hal_pin_t *pin,
                            hal_sig_t *sig,
-                           void *user):
+                           void *user) noexcept:
     arg =  <object>user
     arg.append(bytes(hh_get_name(&pin.hdr)).decode())
     return 0
@@ -165,7 +165,7 @@ cdef class Signal(HALObject):
     def __repr__(self):
         return f"<hal.Signal {self.name} {describe_hal_type(self.type)} {self.get()}>"
 
-cdef int _find_writer(hal_object_ptr o,  foreach_args_t *args):
+cdef int _find_writer(hal_object_ptr o,  foreach_args_t *args) noexcept:
     cdef hal_pin_t *pin
     pin = o.pin
     if signal_of(pin) == args.user_ptr1 and pin.dir == args.user_arg1:

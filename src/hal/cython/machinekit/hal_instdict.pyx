@@ -1,7 +1,7 @@
 # Instances pseudo dictionary
 
 # hal_iter callback: add inst names into list
-cdef int _collect_inst_names(hal_inst_t *inst,  void *userdata):
+cdef int _collect_inst_names(hal_inst_t *inst,  void *userdata) noexcept:
     arg =  <object>userdata
     if  isinstance(arg, list):
         arg.append(inst.name)

@@ -2,7 +2,7 @@
 
 
 # hal_iter callback: add pin names into list
-cdef int _collect_pin_names(hal_pin_t *pin,  void *userdata):
+cdef int _collect_pin_names(hal_pin_t *pin,  void *userdata) noexcept:
     arg =  <object>userdata
     if  isinstance(arg, list):
         arg.append(pin.name)

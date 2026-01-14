@@ -21,6 +21,8 @@
 #include <limits.h>       // PATH_MAX
 #include <string>
 
+using std::string;
+
 // dlinfo()
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE

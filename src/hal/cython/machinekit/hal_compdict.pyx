@@ -1,7 +1,7 @@
 # Components pseudo dictionary
 
 # hal_iter callback: add comp names into list
-cdef int _collect_comp_names(hal_comp_t *comp,  void *userdata):
+cdef int _collect_comp_names(hal_comp_t *comp,  void *userdata) noexcept:
     arg =  <object>userdata
     if isinstance(arg, list):
         arg.append(comp.name.decode())
